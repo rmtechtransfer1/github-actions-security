@@ -11,7 +11,7 @@ inputs:
     required: false
     default: ''
   install-security-tools:
-    description: 'Install Python security tools (bandit, safety, etc.)'
+    description: 'Install Python security tools (bandit, pip-audit, etc.)'
     required: false
     default: 'true'
   cache-prefix:
@@ -78,7 +78,6 @@ runs:
       echo "Installing Python security tools..."
       pip install --upgrade \
         bandit[toml] \
-        safety \
         pip-audit \
         flake8 \
         pylint \
@@ -126,7 +125,7 @@ runs:
       if [ "${{ inputs.install-security-tools }}" = "true" ]; then
         echo "=== Security Tools ==="
         echo "Bandit: $(bandit --version 2>&1 | head -n1)"
-        echo "Safety: $(safety --version 2>&1 | head -n1)"
+        echo "pip-audit: $(pip-audit --version 2>&1 | head -n1)"
       fi
       
       echo "Cache hit: ${{ steps.cache-pip.outputs.cache-hit }}"

@@ -71,13 +71,6 @@ jobs:
         echo "status=completed" >> "$GITHUB_OUTPUT"
       continue-on-error: ${{ !inputs.fail-on-security-issues }}
     
-    - name: Run Safety check
-      working-directory: ${{ inputs.source-dir }}
-      run: |
-        safety check --json --output safety-report.json || true
-        safety check
-      continue-on-error: ${{ !inputs.fail-on-security-issues }}
-    
     - name: Run pip-audit
       working-directory: ${{ inputs.source-dir }}
       run: |
@@ -119,7 +112,6 @@ jobs:
         name: python-security-reports-${{ github.run_number }}
         path: |
           ${{ inputs.source-dir }}/bandit-report.json
-          ${{ inputs.source-dir }}/safety-report.json
           ${{ inputs.source-dir }}/pip-audit-report.json
           ${{ inputs.source-dir }}/flake8-report.json
           ${{ inputs.source-dir }}/python-sbom.json
